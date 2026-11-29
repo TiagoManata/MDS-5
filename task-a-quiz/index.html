@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz Relâmpago</title>
+<style>
+  :root {
+    --bg1: #4f46e5;
+    --bg2: #9333ea;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+    --accent: #6366f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .card {
+    background: var(--card);
+    width: 100%;
+    max-width: 560px;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    animation: pop .3s ease;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  h1 { font-size: 2rem; text-align: center; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; }
+  .btn {
+    display: block; width: 100%;
+    border: none; border-radius: 12px;
+    padding: 14px 18px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: transform .1s, background .2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #4f46e5; }
+  .btn:active { transform: scale(.98); }
+
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; }
+  .counter { color: var(--muted); }
+  .timer {
+    min-width: 54px; text-align: center;
+    padding: 6px 12px; border-radius: 999px;
+    background: #eef2ff; color: var(--accent);
+  }
+  .timer.warn { background: var(--bad-bg); color: var(--bad); animation: pulse .6s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.08); } }
+
+  .progress { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--bg1), var(--bg2)); transition: width .3s; }
+  .timebar { height: 4px; background: #f3f4f6; border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+  .timebar-fill { height: 100%; background: var(--accent); transition: width 1s linear; }
+
+  .question { font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; line-height: 1.4; }
+  .options { display: grid; gap: 10px; }
+  .option {
+    text-align: left; background: #f9fafb; color: var(--text);
+    border: 2px solid #e5e7eb; font-weight: 500;
+  }
+  .option:hover:not(:disabled) { border-color: var(--accent); background: #eef2ff; }
+  .option:disabled { cursor: default; }
+  .option.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .option.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+  .feedback { margin-top: 18px; padding: 12px; border-radius: 12px; font-weight: 600; text-align: center; min-height: 48px; }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+  .feedback.bad { background: var(--bad-bg); color: var(--bad); }
+  .feedback:empty { visibility: hidden; }
+  #next { margin-top: 14px; }
+
+  .score-big { font-size: 3.5rem; font-weight: 800; text-align: center; color: var(--accent); margin: 10px 0; }
+  .score-msg { text-align: center; color: var(--muted); margin-bottom: 24px; }
+  .hidden { display: none; }
+
+  @media (max-width: 480px) {
+    .card { padding: 20px; border-radius: 16px; }
+    h1 { font-size: 1.6rem; }
+    .question { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+  <!-- Ecrã inicial -->
+  <main id="start" class="card">
+    <h1>⚡ Quiz Relâmpago</h1>
+    <p class="subtitle">Responde a <span id="total-start"></span> perguntas. Tens <span id="secs-start"></span> segundos para cada uma!</p>
+    <button id="start-btn" class="btn btn-primary">Começar</button>
+  </main>
+
+  <!-- Ecrã de pergunta -->
+  <main id="quiz" class="card hidden">
+    <div class="top">
+      <span class="counter" id="counter">1/8</span>
+      <span class="timer" id="timer">15s</span>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="timebar"><div class="timebar-fill" id="timebar"></div></div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button id="next" class="btn btn-primary hidden">Próxima</button>
+  </main>
+
+  <!-- Ecrã final -->
+  <main id="result" class="card hidden">
+    <h1>Fim do quiz!</h1>
+    <div class="score-big" id="score"></div>
+    <p class="score-msg" id="score-msg"></p>
+    <button id="restart" class="btn btn-primary">Recomeçar</button>
+  </main>
+
+<script>
+const TIME_PER_QUESTION = 15;
+
+const QUESTIONS = [
+  { q: "Qual é a capital da Austrália?", options: ["Sydney", "Camberra", "Melbourne", "Perth"], answer: 1 },
+  { q: "Quantos bits tem um byte?", options: ["4", "8", "16"], answer: 1 },
+  { q: "Que linguagem corre nativamente no browser?", options: ["Python", "Java", "JavaScript", "C#"], answer: 2 },
+  { q: "Em que ano chegou o Homem à Lua?", options: ["1965", "1969", "1972", "1959"], answer: 1 },
+  { q: "Qual é o maior planeta do Sistema Solar?", options: ["Saturno", "Terra", "Júpiter", "Neptuno"], answer: 2 },
+  { q: "O que significa HTML?", options: ["HyperText Markup Language", "High Tech Modern Language", "Home Tool Markup Language"], answer: 0 },
+  { q: "Qual é o símbolo químico do ouro?", options: ["Ag", "Au", "Go", "Or"], answer: 1 },
+  { q: "Quem pintou a Mona Lisa?", options: ["Miguel Ângelo", "Rafael", "Leonardo da Vinci", "Van Gogh"], answer: 2 },
+  { q: "Qual é o rio mais longo de Portugal (em território nacional)?", options: ["Douro", "Tejo", "Guadiana", "Mondego"], answer: 1 },
+  { q: "Quantos lados tem um hexágono?", options: ["5", "6", "8"], answer: 1 },
+];
+
+const $ = id => document.getElementById(id);
+const screens = { start: $("start"), quiz: $("quiz"), result: $("result") };
+
+let current = 0, score = 0, timeLeft = 0, timerId = null, answered = false;
+
+function show(name) {
+  Object.entries(screens).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
+}
+
+function startQuiz() {
+  current = 0; score = 0;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[current];
+  answered = false;
+  $("counter").textContent = `${current + 1}/${QUESTIONS.length}`;
+  $("progress-bar").style.width = `${(current / QUESTIONS.length) * 100}%`;
+  $("question").textContent = item.q;
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("next").classList.add("hidden");
+
+  const opts = $("options");
+  opts.innerHTML = "";
+  item.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "btn option";
+    b.textContent = text;
+    b.onclick = () => answer(i);
+    opts.appendChild(b);
+  });
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  timeLeft = TIME_PER_QUESTION;
+  updateTimer();
+  // reset da barra sem animação, depois anima até 0
+  const tb = $("timebar");
+  tb.style.transition = "none";
+  tb.style.width = "100%";
+  void tb.offsetWidth;
+  tb.style.transition = "width 1s linear";
+  timerId = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if (timeLeft <= 0) {
+      clearInterval(timerId);
+      answer(null); // tempo esgotado = errada
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  $("timer").textContent = `${timeLeft}s`;
+  $("timer").classList.toggle("warn", timeLeft <= 5);
+  $("timebar").style.width = `${(timeLeft / TIME_PER_QUESTION) * 100}%`;
+}
+
+function answer(choice) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerId);
+
+  const item = QUESTIONS[current];
+  const buttons = $("options").querySelectorAll("button");
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add("correct");
+    if (i === choice && choice !== item.answer) b.classList.add("wrong");
+  });
+
+  const fb = $("feedback");
+  if (choice === item.answer) {
+    score++;
+    fb.textContent = "✅ Certo!";
+    fb.className = "feedback ok";
+  } else if (choice === null) {
+    fb.textContent = `⏰ Tempo esgotado! A resposta era: ${item.options[item.answer]}`;
+    fb.className = "feedback bad";
+  } else {
+    fb.textContent = `❌ Errado! A resposta era: ${item.options[item.answer]}`;
+    fb.className = "feedback bad";
+  }
+
+  $("progress-bar").style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+  $("next").textContent = current === QUESTIONS.length - 1 ? "Ver resultado" : "Próxima";
+  $("next").classList.remove("hidden");
+  $("next").focus();
+}
+
+function next() {
+  current++;
+  if (current < QUESTIONS.length) renderQuestion();
+  else showResult();
+}
+
+function showResult() {
+  show("result");
+  const total = QUESTIONS.length;
+  $("score").textContent = `${score}/${total}`;
+  const pct = score / total;
+  $("score-msg").textContent =
+    pct === 1 ? "Perfeito! 🏆" :
+    pct >= 0.7 ? "Muito bem! 🎉" :
+    pct >= 0.4 ? "Nada mau, mas dá para melhorar. 💪" :
+    "Tenta outra vez! 📚";
+}
+
+$("total-start").textContent = QUESTIONS.length;
+$("secs-start").textContent = TIME_PER_QUESTION;
+$("start-btn").onclick = startQuiz;
+$("next").onclick = next;
+$("restart").onclick = startQuiz;
+</script>
+</body>
+</html>
