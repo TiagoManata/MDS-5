@@ -4,8 +4,8 @@ Metodologias de Desenvolvimento de Software, 2027.
 
 | Task | Produto | Método | Pasta |
 |---|---|---|---|
-| A | Quiz Relâmpago (Flash Quiz) | Vibe Coding | `task-a-quiz/` |
-| B | Flashcards de Estudo | Spec-Driven | `task-b-flashcards/` |
+| A | Quiz Relâmpago (Flash Quiz) | Vibe Coding | `TaskA/` |
+| B | Flashcards de Estudo | Spec-Driven | `TaskB/` |
 
 Agente de IA usado em ambas: Claude.
 
