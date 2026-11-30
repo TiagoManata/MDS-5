@@ -1,50 +1,90 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Flashcards de Estudo Constitution
+
+Projeto: Task B do Assignment 5 de Metodologias de Desenvolvimento de Software (Grupo 1),
+desenvolvido na condição **Spec-Driven** com o GitHub Spec Kit e o agente Claude.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Site estático, sem backend nem build
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- A aplicação MUST ser uma single-page app servida como ficheiros estáticos (HTML, CSS, JavaScript).
+- MUST NOT existir servidor, base de dados, API externa nem passo de build (sem bundler,
+  sem transpilação, sem `npm install` para correr).
+- Bibliotecas de terceiros MUST NOT ser usadas, salvo justificação escrita no `plan.md`.
+- O site MUST funcionar aberto a partir do Netlify, com a pasta publicada definida no plano.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Racional: o enunciado exige SPA sem backend no Netlify; zero dependências mantém o produto
+comparável à Task A (um site estático simples) e elimina variáveis do experimento.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. A especificação é a fonte de verdade
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Todo o comportamento implementado MUST ser rastreável a um requisito (FR-xxx) ou critério de
+  sucesso da `spec.md`.
+- Comportamento não especificado MUST NOT ser acrescentado na implementação; se for necessário,
+  a spec MUST ser alterada primeiro (e a alteração registada como rework na telemetria).
+- Decisões de produto ambíguas MUST ser resolvidas pela equipa (fase *clarify*), não pela IA.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Racional: o objeto do estudo é o método; se o código divergir da spec, a comparação perde valor.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Simplicidade e esforço comparável (YAGNI)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- O âmbito MUST limitar-se aos critérios de aceitação do enunciado e às clarificações aprovadas.
+- Funcionalidades extra (contas, persistência entre sessões, edição de cartões, animações
+  elaboradas) MUST NOT ser implementadas, salvo se aprovadas na *clarify*.
+- O código SHOULD caber em poucos ficheiros legíveis (ordem de grandeza da Task A).
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Racional: o enunciado pede esforço comparável entre as duas tasks e diz que o polimento
+não é o objetivo.
+
+### IV. Acessível e responsivo por defeito
+
+- A interface MUST ser utilizável em ecrãs de 360 px de largura até desktop, sem scroll horizontal.
+- Todas as ações (virar cartão, marcar, baralhar, recomeçar) MUST ser possíveis por teclado e ter
+  nome acessível; o virar do cartão MUST ser anunciado a leitores de ecrã.
+- O texto MUST ter contraste suficiente (alvo WCAG AA) e respeitar `prefers-reduced-motion`.
+
+Racional: "visualmente atrativo e responsivo" é critério de aceitação; acessibilidade básica
+custa pouco quando está escrita desde o início.
+
+### V. Verificação contra os critérios de aceitação
+
+- Antes de uma tarefa de implementação ser dada como concluída, o comportamento que ela entrega
+  MUST ser verificado num browser real (headless é suficiente) contra os cenários da spec.
+- Cada defeito encontrado MUST ser registado na `TELEMETRIA.md` com a forma como foi encontrado.
+- Testes automáticos de unidade são opcionais (SHOULD apenas para a lógica pura: baralhar,
+  contagens do resumo).
+
+Racional: o relatório compara qualidade e defeitos entre métodos; isso exige evidência recolhida
+da mesma forma nas duas tasks.
+
+## Restrições do produto
+
+- Idioma da interface: português de Portugal.
+- Os dados do baralho MUST estar no código ou num ficheiro JSON versionado; no mínimo 8 cartões,
+  cada um com frente e verso.
+- Sem recolha de dados pessoais, sem cookies, sem analytics, sem pedidos de rede a terceiros
+  (fontes do sistema em vez de web fonts remotas).
+- Publicação: Netlify, com um `netlify.toml` na pasta `TaskB/`.
+
+## Fluxo de desenvolvimento
+
+- Fluxo obrigatório do Spec Kit: constitution → specify → clarify → plan → tasks → implement.
+  As fases opcionais (checklist, analyze) PODEM ser usadas e ficam registadas na telemetria.
+- A constitution, a spec, o plano e as tarefas MUST ser versionados em `TaskB/` e ficar visíveis
+  no histórico do git: um commit por fase e, na implementação, um commit por tarefa ou grupo
+  pequeno de tarefas.
+- Cada interação com a IA MUST ficar registada na `TaskB/TELEMETRIA.md` (hora, prompt literal,
+  o que a IA fez, resultado), bem como rework e defeitos.
+- O agente de IA MUST ser o mesmo da Task A (Claude).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constitution prevalece sobre preferências individuais e sobre sugestões da IA; só o
+  enunciado do assignment e o professor (no papel de Cliente) estão acima dela.
+- Alterações MUST ser feitas com `/speckit-constitution`, com subida de versão semântica
+  (MAJOR: remover ou redefinir princípio; MINOR: novo princípio ou secção; PATCH: redação),
+  e registadas na telemetria como rework se obrigarem a mudar artefactos já feitos.
+- O `plan.md` MUST incluir um *Constitution Check*; qualquer violação MUST ser justificada
+  na tabela de complexidade do plano ou corrigida.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
