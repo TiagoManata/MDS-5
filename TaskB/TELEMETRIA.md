@@ -12,7 +12,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 2 (até agora) |
+| Nº de prompts / interações com a IA | 3 (até agora) |
 | Nº de comandos Spec Kit executados | 2 (constitution, specify) |
 | Episódios de rework (refazer/descartar) | 0 |
 | Defeitos encontrados | 0 (até agora) |
@@ -36,6 +36,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 |---|---|---|---|---|
 | 1 | 16:17 | Pedido da equipa: fazer a Task B em Spec-Driven com o Spec Kit, fluxo constitution → specify → clarify → plan → tasks → implement, levando as decisões de produto à equipa. | Instalou `uv` e `specify-cli`, correu `specify init` em `TaskB/`. Escreveu a constitution (5 princípios: estático sem build, spec como fonte de verdade, YAGNI/esforço comparável, acessível e responsivo, verificação contra critérios). Correu `/speckit-specify` com a descrição do enunciado: 3 user stories (estudar P1, resumo P2, baralhar P3), 13 FR, 6 SC, checklist de qualidade. Deixou 3 marcadores `[NEEDS CLARIFICATION]` (tema, navegação, recomeçar). | Constitution e spec commitadas. Spec com decisões pendentes, levadas à equipa. |
 | 2 | 16:22 | `/speckit-clarify` | Analisou a spec e preparou 5 perguntas de clarificação com opção recomendada. | _(à espera das respostas da equipa)_ |
+| 3 | 16:22 | "onde posso analizar isso? era suposto eu fazer parte ativa do processo de desenvolvimento para dps ter a noção do que ia apresentar" | Explicou a constitution e a spec e indicou onde estão. Passou a avançar uma fase de cada vez, com revisão da equipa entre fases. | Mudança na forma de trabalhar (não é rework de artefactos). |
 
 ## Rework
 
@@ -58,3 +59,7 @@ _(nenhum até agora)_
   (marcadores `[NEEDS CLARIFICATION]`). Relevante para *Control & predictability*.
 - Desvio ao método: o `/speckit-clarify` prevê perguntas uma a uma; como a equipa responde de
   forma assíncrona, as 5 perguntas foram enviadas numa só mensagem.
+- Às 16:22 a equipa pediu para participar ativamente: a IA tinha encadeado setup, constitution e
+  specify sem pausas. Daí em diante há uma revisão humana no fim de cada fase. Relevante para
+  *Control & predictability* e *Team coordination*: o método dá pontos de paragem naturais, mas
+  a IA não os respeitou por iniciativa própria.
