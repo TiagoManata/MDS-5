@@ -63,3 +63,8 @@ _(nenhum até agora)_
   specify sem pausas. Daí em diante há uma revisão humana no fim de cada fase. Relevante para
   *Control & predictability* e *Team coordination*: o método dá pontos de paragem naturais, mas
   a IA não os respeitou por iniciativa própria.
+- Definição de "prompt contado" (decidida pela equipa às 16:29): só se registam e contam as
+  ordens ligadas a decisões ou alterações do trabalho (respostas à clarificação, pedidos de
+  mudança, aprovações que alteram artefactos). Dúvidas e perguntas sobre o processo não entram.
+  As entradas anteriores a esta regra ficam como estavam. Para a comparação ser justa, a Task A
+  deve ser contada com o mesmo critério.
