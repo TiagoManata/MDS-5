@@ -12,8 +12,8 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 5 (até agora; ver Errata) |
-| Nº de comandos Spec Kit executados | 3 (specify, constitution v1.1.0, clarify; ver Errata) |
+| Nº de prompts / interações com a IA | 6 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 4 (specify, constitution v1.1.0, clarify, plan; ver Errata) |
 | Episódios de rework (refazer/descartar) | 1 |
 | Defeitos encontrados | 0 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
@@ -27,7 +27,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Specify | `/speckit-specify` | 16:21 | `specs/001-study-flashcards/spec.md` + `checklists/requirements.md` | `599a3b5` |
 | Constitution (alteração) | `/speckit-constitution` | 03/12 15:53 | `constitution.md` (v1.1.0) | `63f8fb3` |
 | Clarify | `/speckit-clarify` | 03/12 15:53 (respostas 2 a 5) e 16:11 (tema) | `spec.md`, secção *Clarifications* | `947cda1`, `6167281` |
-| Plan | `/speckit-plan` | | | |
+| Plan | `/speckit-plan` | 03/12 16:15 | `plan.md`, `research.md`, `data-model.md`, `contracts/ui.md`, `quickstart.md` | `cefe55c` |
 | Tasks | `/speckit-tasks` | | | |
 | Implement | `/speckit-implement` | | | |
 
@@ -40,6 +40,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 3 | 16:22 | "onde posso analizar isso? era suposto eu fazer parte ativa do processo de desenvolvimento para dps ter a noção do que ia apresentar" | Explicou a constitution e a spec e indicou onde estão. Passou a avançar uma fase de cada vez, com revisão da equipa entre fases. | Mudança na forma de trabalhar (não é rework de artefactos). |
 | 4 | 03/12 15:52 | "1? o que diz o enunciado? / 2 . sim / 3.pode dar para voltar atrás no baralho todo e tb pode existir uma oção para os rever / 4. baralha / 5. sim / faz as correções que tinhas dito" (as barras são mudanças de linha) | Integrou as respostas 2 a 5 na spec, alterou a constitution para v1.1.0 e acrescentou a Errata. | Spec com 1 marcador por resolver (tema). |
 | 5 | 03/12 16:11 | "cultura geral para o tema. e sim as tuas decisões eram o que queria dizer" | Fechou o último marcador da spec e atualizou o checklist. Os 4 detalhes decididos pela IA ("Seguinte" só em cartões marcados, sessão só com os "Rever", sem regresso a partir do resumo, baralhar a meio recomeça) ficaram confirmados pela equipa. | Spec sem marcadores, à espera de revisão antes do plan. |
+| 6 | 03/12 16:13 | "bora fazer o plan então. [...]" (o resto da mensagem era uma pergunta) | Correu `/speckit-plan`: plano, pesquisa, modelo de dados com os 8 cartões propostos, contrato de UI e quickstart. | Plano à espera de revisão antes das tasks. |
 
 ## Rework
 
