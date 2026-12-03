@@ -73,8 +73,9 @@ da mesma forma nas duas tasks.
 - A constitution, a spec, o plano e as tarefas MUST ser versionados em `TaskB/` e ficar visíveis
   no histórico do git: um commit por fase e, na implementação, um commit por tarefa ou grupo
   pequeno de tarefas.
-- Cada interação com a IA MUST ficar registada na `TaskB/TELEMETRIA.md` (hora, prompt literal,
-  o que a IA fez, resultado), bem como rework e defeitos.
+- As ordens dadas à IA ligadas a decisões ou alterações do trabalho MUST ficar registadas na
+  `TaskB/TELEMETRIA.md` (hora, prompt literal, o que a IA fez, resultado), bem como rework e
+  defeitos. Dúvidas e perguntas sobre o processo não são registadas nem contadas.
 - O agente de IA MUST ser o mesmo da Task A (Claude).
 
 ## Governance
@@ -87,4 +88,4 @@ da mesma forma nas duas tasks.
 - O `plan.md` MUST incluir um *Constitution Check*; qualquer violação MUST ser justificada
   na tabela de complexidade do plano ou corrigida.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
+**Version**: 1.1.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-12-03
