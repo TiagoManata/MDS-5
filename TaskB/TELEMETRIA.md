@@ -12,9 +12,9 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 3 (até agora) |
-| Nº de comandos Spec Kit executados | 2 (constitution, specify) |
-| Episódios de rework (refazer/descartar) | 0 |
+| Nº de prompts / interações com a IA | 4 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 3 (specify, constitution v1.1.0, clarify; ver Errata) |
+| Episódios de rework (refazer/descartar) | 1 |
 | Defeitos encontrados | 0 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
 
@@ -25,7 +25,8 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Setup | `specify init --here --integration claude --script sh` | 16:18 | `.specify/`, `.claude/skills/` | `8bc3a7c` |
 | Constitution | `/speckit-constitution` | 16:19 | `.specify/memory/constitution.md` (v1.0.0) | `860de93` |
 | Specify | `/speckit-specify` | 16:21 | `specs/001-study-flashcards/spec.md` + `checklists/requirements.md` | `599a3b5` |
-| Clarify | `/speckit-clarify` | _(em curso)_ | | |
+| Constitution (alteração) | `/speckit-constitution` | 03/12 15:53 | `constitution.md` (v1.1.0) | `63f8fb3` |
+| Clarify | `/speckit-clarify` | 03/12 15:53 _(falta a pergunta 1, tema)_ | `spec.md`, respostas 2 a 5 | `947cda1` |
 | Plan | `/speckit-plan` | | | |
 | Tasks | `/speckit-tasks` | | | |
 | Implement | `/speckit-implement` | | | |
@@ -37,10 +38,13 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 1 | 16:17 | Pedido da equipa: fazer a Task B em Spec-Driven com o Spec Kit, fluxo constitution → specify → clarify → plan → tasks → implement, levando as decisões de produto à equipa. | Instalou `uv` e `specify-cli`, correu `specify init` em `TaskB/`. Escreveu a constitution (5 princípios: estático sem build, spec como fonte de verdade, YAGNI/esforço comparável, acessível e responsivo, verificação contra critérios). Correu `/speckit-specify` com a descrição do enunciado: 3 user stories (estudar P1, resumo P2, baralhar P3), 13 FR, 6 SC, checklist de qualidade. Deixou 3 marcadores `[NEEDS CLARIFICATION]` (tema, navegação, recomeçar). | Constitution e spec commitadas. Spec com decisões pendentes, levadas à equipa. |
 | 2 | 16:22 | `/speckit-clarify` | Analisou a spec e preparou 5 perguntas de clarificação com opção recomendada. | _(à espera das respostas da equipa)_ |
 | 3 | 16:22 | "onde posso analizar isso? era suposto eu fazer parte ativa do processo de desenvolvimento para dps ter a noção do que ia apresentar" | Explicou a constitution e a spec e indicou onde estão. Passou a avançar uma fase de cada vez, com revisão da equipa entre fases. | Mudança na forma de trabalhar (não é rework de artefactos). |
+| 4 | 03/12 15:52 | "1? o que diz o enunciado? / 2 . sim / 3.pode dar para voltar atrás no baralho todo e tb pode existir uma oção para os rever / 4. baralha / 5. sim / faz as correções que tinhas dito" (as barras são mudanças de linha) | Integrou as respostas 2 a 5 na spec, alterou a constitution para v1.1.0 e acrescentou a Errata. | Spec com 1 marcador por resolver (tema). |
 
 ## Rework
 
-_(nenhum até agora)_
+| # | Data | O que foi refeito | Causa |
+|---|---|---|---|
+| 1 | 2026-12-03 | Constitution v1.0.0 → v1.1.0: a regra de registo da telemetria passou a abranger só ordens ligadas a decisões ou alterações. | A v1.0.0 mandava registar cada interação, o que contradizia a regra definida pela equipa a 30/11. |
 
 ## Defeitos
 
@@ -68,3 +72,21 @@ _(nenhum até agora)_
   mudança, aprovações que alteram artefactos). Dúvidas e perguntas sobre o processo não entram.
   As entradas anteriores a esta regra ficam como estavam. Para a comparação ser justa, a Task A
   deve ser contada com o mesmo critério.
+
+## Errata (2026-12-03, aprovada pela equipa)
+
+Os registos de 30/11 ficam como foram escritos; a tabela diz o que neles estava errado. No Resumo
+só foram atualizados os totais.
+
+| Registo original | Correção | Fonte |
+|---|---|---|
+| Specify às 16:21 | Concluída às 16:20 | commit `599a3b5` (16:20:17) |
+| Clarify (prompt 2) às 16:22 | Perguntas enviadas às 16:20 | entre o commit `9fbc8bf` (16:20:44) e o aviso no chat (16:20:59) |
+| Prompt 1, às 16:17, apresentado como pedido da equipa | É um resumo da IA. O texto literal é "ficamos então com spec kit", enviado às 16:16; o detalhe do fluxo veio das instruções do agente coordenador. | chat do projeto |
+| Prompt 2, `/speckit-clarify` | Não foi uma ordem da equipa nem o comando foi invocado: a IA leu parte das instruções da skill e preparou as perguntas. | sessão da IA |
+| Constitution v1.0.0 por `/speckit-constitution` (também na mensagem do commit `860de93`) | Escrita pela IA seguindo as instruções da skill, sem invocar o comando. | sessão da IA |
+| "2 comandos executados (constitution, specify)" | A 30/11 só o `/speckit-specify` foi invocado. A 03/12 foram invocados `/speckit-constitution` e `/speckit-clarify`. | sessão da IA |
+
+O total de 4 prompts segue a numeração do log. Com o critério de "prompt contado" só os nº 1 e 4 são
+ordens da equipa ligadas a decisões ou alterações. O trabalho esteve parado entre 30/11 e 03/12, por
+isso o tempo total não deve ser a diferença entre início e fim.
