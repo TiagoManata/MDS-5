@@ -16,6 +16,7 @@
 - Q: O que faz o "Recomeçar" no resumo? → A: Recomeça o baralho todo; existe também uma opção para estudar só os cartões marcados "Rever".
 - Q: Ao recomeçar, que ordem têm os cartões? → A: São baralhados automaticamente.
 - Q: Pode marcar-se um cartão sem o ter virado? → A: Sim.
+- Q: Sobre que tema são os cartões? → A: Cultura geral.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -121,7 +122,7 @@ que nenhum cartão se perde ou repete e que o progresso fica coerente.
 ### Functional Requirements
 
 - **FR-001**: O sistema MUST incluir um baralho de pelo menos 8 cartões, cada um com frente e verso
-  em texto, sobre o tema [NEEDS CLARIFICATION: qual é o tema/conteúdo dos cartões?].
+  em texto, sobre cultura geral.
 - **FR-002**: O sistema MUST mostrar um cartão de cada vez, começando pela frente.
 - **FR-003**: Os utilizadores MUST poder virar o cartão (frente ↔ verso) clicando nele, e também
   com o teclado (Enter/Espaço com o cartão focado).
