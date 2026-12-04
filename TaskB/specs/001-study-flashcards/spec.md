@@ -116,7 +116,6 @@ que nenhum cartão se perde ou repete e que o progresso fica coerente.
 - O estudante recarrega a página a meio: a sessão recomeça do início (não há persistência, ver
   Assumptions).
 - O utilizador prefere movimento reduzido: o virar do cartão acontece sem animação.
-- O baralho não pode ser carregado: é mostrada uma mensagem de erro em vez de uma página vazia.
 
 ## Requirements *(mandatory)*
 
