@@ -2,18 +2,22 @@
 
 Decisões técnicas tomadas pela IA, para revisão da equipa. Não foram consultadas fontes externas.
 
-## 1. Organização do código
+## 1. Organização do código (revista a 2026-12-04, por decisão da equipa)
 
-- **Decision**: HTML, CSS, dados e lógica em ficheiros separados, com `<script>` clássicos.
-- **Rationale**: mais legível, e abre com duplo clique no `index.html`, como a Task A.
-- **Alternatives considered**: ficheiro único (igual à Task A, mas mistura tudo); módulos ES
-  (bloqueados pelos browsers em `file://`); React (exige dependências, contra o princípio I).
+- **Decision**: módulos ES nativos, um por responsabilidade (estado, baralhar, render, arranque).
+- **Rationale**: separa a lógica da página, permite testar a lógica sem browser e deixa claro onde
+  mexer quando se acrescenta uma funcionalidade. Os browsers carregam módulos sem build.
+- **Custo aceite**: abrir com duplo clique deixa de funcionar (`file://` bloqueia módulos e `fetch`);
+  em local corre-se um servidor estático de uma linha. No Netlify não muda nada.
+- **Alternatives considered**: 4 ficheiros com `<script>` clássicos (primeira versão do plano,
+  menos estruturada); ficheiro único (como a Task A); React com Vite (componentes, mas exige npm e
+  build, e mistura tecnologia com método na comparação com a Task A).
 
-## 2. Dados dos cartões
+## 2. Dados dos cartões (revista a 2026-12-04)
 
-- **Decision**: array em `cards.js`.
-- **Rationale**: o enunciado aceita dados no código.
-- **Alternatives considered**: JSON lido com `fetch`, que falha em `file://` e obriga a tratar erros.
+- **Decision**: `data/cards.json`, lido com `fetch` no arranque; se falhar, aparece uma mensagem de erro.
+- **Rationale**: separa o conteúdo do código, por isso trocar cartões não mexe na lógica.
+- **Alternatives considered**: array em JavaScript (primeira versão; sem pedido de rede nem erro a tratar).
 
 ## 3. Estado
 
@@ -35,8 +39,10 @@ Decisões técnicas tomadas pela IA, para revisão da equipa. Não foram consult
   não animar a mudança evita mostrar por instantes o verso do cartão seguinte.
 - **Alternatives considered**: `<div>` com clique (exige recriar o teclado); trocar só o texto (menos atrativo).
 
-## 6. Verificação
+## 6. Verificação (revista a 2026-12-04)
 
-- **Decision**: percorrer o quickstart num browser real, sem ficheiros de teste no repositório.
-- **Rationale**: os testes de unidade são opcionais na constitution, e a Task A também não os tem.
-- **Alternatives considered**: Playwright ou Jest, que acrescentam dependências e esforço.
+- **Decision**: percorrer o quickstart num browser real e testar `state.js` e `shuffle.js` com
+  `node --test`, que já vem com o Node.
+- **Rationale**: com a lógica em módulos puros, os testes de unidade ficam baratos e cobrem o mais
+  arriscado (contagens, navegação, baralhar), sem dependências.
+- **Alternatives considered**: só o quickstart (primeira versão); Jest ou Playwright, que exigem npm.

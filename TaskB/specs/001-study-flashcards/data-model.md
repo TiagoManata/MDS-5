@@ -2,6 +2,9 @@
 
 ## Cartão
 
+Guardado em `site/data/cards.json` como uma lista de objetos com estes campos.
+
+
 | Campo | Tipo | Regra |
 |---|---|---|
 | `id` | número | único |

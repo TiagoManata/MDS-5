@@ -1,6 +1,18 @@
 # Quickstart: validar os Flashcards
 
-**Abrir**: duplo clique em `TaskB/site/index.html`, ou o URL do Netlify. Não há nada a instalar.
+**Abrir em local** (não basta o duplo clique, porque o browser bloqueia módulos em `file://`):
+
+```bash
+cd TaskB/site && python3 -m http.server 8000
+```
+
+e abrir `http://localhost:8000`. Em alternativa, usar o URL do Netlify.
+
+**Testes de unidade** (Node 18 ou mais recente, sem instalar nada):
+
+```bash
+cd TaskB && node --test tests/
+```
 
 | # | Passos | Resultado esperado | Spec |
 |---|---|---|---|
@@ -17,6 +29,7 @@
 | 11 | Repetir 1 a 9 só com o teclado | Tudo funciona e o foco não se perde | US1.6, SC-004 |
 | 12 | Larguras de 360, 768 e 1280 px, com um texto longo | Sem scroll horizontal nem texto cortado | SC-005 |
 | 13 | Ativar movimento reduzido | O cartão vira sem animação | FR-012 |
+| 14 | Mudar o nome de `cards.json` e recarregar | Mensagem de erro em vez de uma página vazia | Edge Cases |
 
 **Publicar**: no Netlify, *base directory* `TaskB` e *publish directory* `TaskB/site`; ou arrastar a pasta
 `TaskB/site` para o Netlify Drop.
