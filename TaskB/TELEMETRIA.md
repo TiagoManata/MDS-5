@@ -12,9 +12,9 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 7 (até agora; ver Errata) |
-| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto; ver Errata) |
-| Episódios de rework (refazer/descartar) | 2 |
+| Nº de prompts / interações com a IA | 8 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido; ver Errata) |
+| Episódios de rework (refazer/descartar) | 3 |
 | Defeitos encontrados | 0 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
 
@@ -30,6 +30,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Plan | `/speckit-plan` | 03/12 16:15 | `plan.md`, `research.md`, `data-model.md`, `contracts/ui.md`, `quickstart.md` | `cefe55c` |
 | Plan (revisão) | `/speckit-plan` | 04/12 16:42 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `spec.md` (1 caso limite) | `95e8b3b` |
 | Tasks | `/speckit-tasks` | | | |
+| Plan (reversão) | `git revert 95e8b3b` | 04/12 16:47 | volta ao plano de `cefe55c` | `7d157b4` |
 | Implement | `/speckit-implement` | | | |
 
 ## Log de prompts
@@ -43,6 +44,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 5 | 03/12 16:11 | "cultura geral para o tema. e sim as tuas decisões eram o que queria dizer" | Fechou o último marcador da spec e atualizou o checklist. Os 4 detalhes decididos pela IA ("Seguinte" só em cartões marcados, sessão só com os "Rever", sem regresso a partir do resumo, baralhar a meio recomeça) ficaram confirmados pela equipa. | Spec sem marcadores, à espera de revisão antes do plan. |
 | 6 | 03/12 16:13 | "bora fazer o plan então. [...]" (o resto da mensagem era uma pergunta) | Correu `/speckit-plan`: plano, pesquisa, modelo de dados com os 8 cartões propostos, contrato de UI e quickstart. | Plano à espera de revisão antes das tasks. |
 | 7 | 04/12 16:41 | Opção escolhida num cartão de decisão: "JS modular + JSON" (lógica em módulos ES e cartões num `cards.json`, sem build) | Reviu o plano: módulos `state`, `shuffle`, `render` e `main`, cartões em JSON, testes de unidade com `node --test`, servidor local para abrir a app. Acrescentou à spec o caso de erro ao carregar o JSON. | Plano revisto, à espera de aprovação antes das tasks. |
+| 8 | 04/12 16:47 | "sabes que mais... faz como tinhas planeado inicialmente" | Reverteu o commit `95e8b3b`: o plano, a pesquisa, o modelo de dados, o quickstart e a spec voltaram à versão de 03/12 (4 ficheiros, dados em JS, sem módulos nem testes de unidade). | Plano inicial reposto, à espera de aprovação antes das tasks. |
 
 ## Rework
 
@@ -50,6 +52,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 |---|---|---|---|
 | 1 | 2026-12-03 | Constitution v1.0.0 → v1.1.0: a regra de registo da telemetria passou a abranger só ordens ligadas a decisões ou alterações. | A v1.0.0 mandava registar cada interação, o que contradizia a regra definida pela equipa a 30/11. |
 | 2 | 2026-12-04 | Plano: de 4 ficheiros com `<script>` clássicos e dados em JS para módulos ES e `cards.json`, com testes de unidade. A spec ganhou um caso limite (erro ao carregar o baralho). | Na revisão, a equipa pediu código mais estruturado e escalável do que na Task A. |
+| 3 | 2026-12-04 | A revisão do rework 2 foi descartada (`git revert 95e8b3b`), cerca de 5 minutos depois; o plano voltou à versão inicial. | A equipa mudou de ideias depois de ver o custo da versão modular (servidor local, mais ficheiros). |
 
 ## Defeitos
 
