@@ -100,8 +100,8 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T023 Verificar os cenários 11 a 13 do quickstart.md (só teclado; 360, 768 e 1280 px com texto longo; movimento reduzido), corrigir em `site/style.css` ou `site/app.js`, correr `node --test tests/` e registar os defeitos em `TELEMETRIA.md`
-- [ ] T024 [P] Atualizar `README.md` com como abrir a app, como correr os testes e como publicar no Netlify (quickstart.md)
+- [X] T023 Verificar os cenários 11 a 13 do quickstart.md (só teclado; 360, 768 e 1280 px com texto longo; movimento reduzido), corrigir em `site/style.css` ou `site/app.js`, correr `node --test tests/` e registar os defeitos em `TELEMETRIA.md`
+- [X] T024 [P] Atualizar `README.md` com como abrir a app, como correr os testes e como publicar no Netlify (quickstart.md)
 
 ---
 
