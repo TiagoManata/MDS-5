@@ -12,9 +12,9 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 9 (até agora; ver Errata) |
-| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido, tasks; ver Errata) |
-| Episódios de rework (refazer/descartar) | 3 |
+| Nº de prompts / interações com a IA | 10 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido, tasks, plan e tasks com testes; ver Errata) |
+| Episódios de rework (refazer/descartar) | 4 |
 | Defeitos encontrados | 0 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
 
@@ -31,6 +31,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Plan (revisão) | `/speckit-plan` | 04/12 16:42 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `spec.md` (1 caso limite) | `95e8b3b` |
 | Tasks | `/speckit-tasks` | 07/12 16:34 | `tasks.md` (20 tarefas) | `acfa524` |
 | Plan (reversão) | `git revert 95e8b3b` | 04/12 16:47 | volta ao plano de `cefe55c` | `7d157b4` |
+| Plan e tasks (testes) | `/speckit-plan`, `/speckit-tasks` | 07/12 16:42 | `plan.md`, `research.md`, `quickstart.md`, `tasks.md` (24 tarefas) | `ec6a7e3` |
 | Implement | `/speckit-implement` | | | |
 
 ## Log de prompts
@@ -46,6 +47,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 7 | 04/12 16:41 | Opção escolhida num cartão de decisão: "JS modular + JSON" (lógica em módulos ES e cartões num `cards.json`, sem build) | Reviu o plano: módulos `state`, `shuffle`, `render` e `main`, cartões em JSON, testes de unidade com `node --test`, servidor local para abrir a app. Acrescentou à spec o caso de erro ao carregar o JSON. | Plano revisto, à espera de aprovação antes das tasks. |
 | 8 | 04/12 16:47 | "sabes que mais... faz como tinhas planeado inicialmente" | Reverteu o commit `95e8b3b`: o plano, a pesquisa, o modelo de dados, o quickstart e a spec voltaram à versão de 03/12 (4 ficheiros, dados em JS, sem módulos nem testes de unidade). | Plano inicial reposto, à espera de aprovação antes das tasks. |
 | 9 | 07/12 16:28 | "aprovei o plan" | Correu `/speckit-tasks`: 20 tarefas em 6 fases (setup, base, US1, US2, US3, acabamentos), cada história com uma tarefa de verificação no browser. | Tarefas à espera de aprovação antes da implementação. |
+| 10 | 07/12 16:41 | "o plano está bem estruturado mas eu quero que corras testes, e no plano não está definidos testes. simples nada muito complexo" | Acrescentou ao plano, à pesquisa, ao quickstart e às tarefas testes de unidade com `node --test` (sem dependências), escritos antes do código de cada fase. As tarefas passaram de 20 para 24. A IA começou por desenhar também testes E2E com Playwright e descartou-os, sem commit, quando a mensagem passou a pedir testes simples. | Plano e tarefas com testes, à espera de aprovação antes da implementação. |
 
 ## Rework
 
@@ -54,6 +56,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 1 | 2026-12-03 | Constitution v1.0.0 → v1.1.0: a regra de registo da telemetria passou a abranger só ordens ligadas a decisões ou alterações. | A v1.0.0 mandava registar cada interação, o que contradizia a regra definida pela equipa a 30/11. |
 | 2 | 2026-12-04 | Plano: de 4 ficheiros com `<script>` clássicos e dados em JS para módulos ES e `cards.json`, com testes de unidade. A spec ganhou um caso limite (erro ao carregar o baralho). | Na revisão, a equipa pediu código mais estruturado e escalável do que na Task A. |
 | 3 | 2026-12-04 | A revisão do rework 2 foi descartada (`git revert 95e8b3b`), cerca de 5 minutos depois; o plano voltou à versão inicial. | A equipa mudou de ideias depois de ver o custo da versão modular (servidor local, mais ficheiros). |
+| 4 | 2026-12-07 | Plano e tarefas revistos para incluir testes de unidade simples (`node --test`); 4 tarefas novas, uma de testes no início de cada fase. | Na revisão das tarefas, a equipa notou que o plano não definia testes automáticos. |
 
 ## Defeitos
 
