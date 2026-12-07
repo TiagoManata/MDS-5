@@ -12,8 +12,8 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 8 (até agora; ver Errata) |
-| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido; ver Errata) |
+| Nº de prompts / interações com a IA | 9 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido, tasks; ver Errata) |
 | Episódios de rework (refazer/descartar) | 3 |
 | Defeitos encontrados | 0 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
@@ -29,7 +29,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Clarify | `/speckit-clarify` | 03/12 15:53 (respostas 2 a 5) e 16:11 (tema) | `spec.md`, secção *Clarifications* | `947cda1`, `6167281` |
 | Plan | `/speckit-plan` | 03/12 16:15 | `plan.md`, `research.md`, `data-model.md`, `contracts/ui.md`, `quickstart.md` | `cefe55c` |
 | Plan (revisão) | `/speckit-plan` | 04/12 16:42 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `spec.md` (1 caso limite) | `95e8b3b` |
-| Tasks | `/speckit-tasks` | | | |
+| Tasks | `/speckit-tasks` | 07/12 16:34 | `tasks.md` (20 tarefas) | `acfa524` |
 | Plan (reversão) | `git revert 95e8b3b` | 04/12 16:47 | volta ao plano de `cefe55c` | `7d157b4` |
 | Implement | `/speckit-implement` | | | |
 
@@ -45,6 +45,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 6 | 03/12 16:13 | "bora fazer o plan então. [...]" (o resto da mensagem era uma pergunta) | Correu `/speckit-plan`: plano, pesquisa, modelo de dados com os 8 cartões propostos, contrato de UI e quickstart. | Plano à espera de revisão antes das tasks. |
 | 7 | 04/12 16:41 | Opção escolhida num cartão de decisão: "JS modular + JSON" (lógica em módulos ES e cartões num `cards.json`, sem build) | Reviu o plano: módulos `state`, `shuffle`, `render` e `main`, cartões em JSON, testes de unidade com `node --test`, servidor local para abrir a app. Acrescentou à spec o caso de erro ao carregar o JSON. | Plano revisto, à espera de aprovação antes das tasks. |
 | 8 | 04/12 16:47 | "sabes que mais... faz como tinhas planeado inicialmente" | Reverteu o commit `95e8b3b`: o plano, a pesquisa, o modelo de dados, o quickstart e a spec voltaram à versão de 03/12 (4 ficheiros, dados em JS, sem módulos nem testes de unidade). | Plano inicial reposto, à espera de aprovação antes das tasks. |
+| 9 | 07/12 16:28 | "aprovei o plan" | Correu `/speckit-tasks`: 20 tarefas em 6 fases (setup, base, US1, US2, US3, acabamentos), cada história com uma tarefa de verificação no browser. | Tarefas à espera de aprovação antes da implementação. |
 
 ## Rework
 
