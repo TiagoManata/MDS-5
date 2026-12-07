@@ -114,6 +114,12 @@ function studyReview(session) {
   return startSession(cards, { shuffled: true });
 }
 
+// Baralhar a meio: nova ordem dos mesmos cartões, do início e sem marcas
+// (FR-007, FR-008). Usa os cartões da sessão atual, que podem ser só os "Rever".
+function reshuffle(session) {
+  return startSession(session.order, { shuffled: true });
+}
+
 /* ------------------------------------------------------------------ */
 /* 2. Página                                                           */
 /* ------------------------------------------------------------------ */
@@ -142,6 +148,7 @@ if (typeof document !== "undefined") {
     countReview: $("count-review"),
     btnRestart: $("btn-restart"),
     btnStudyReview: $("btn-study-review"),
+    btnShuffle: $("btn-shuffle"),
   };
 
   // Ao abrir, a sessão usa a ordem original (spec, Assumptions).
@@ -250,6 +257,12 @@ if (typeof document !== "undefined") {
     el.card.focus();
   }
 
+  el.btnShuffle.addEventListener("click", () => {
+    session = reshuffle(session);
+    shownCardId = null; // mostrar a frente do novo primeiro cartão sem animação
+    render();
+    announce(`Baralhado. Cartão 1 de ${session.order.length}: ${currentCard(session).front}`);
+  });
   el.btnRestart.addEventListener("click", () => startNew(() => restart(CARDS)));
   el.btnStudyReview.addEventListener("click", () => startNew(studyReview));
 
@@ -261,6 +274,6 @@ if (typeof module !== "undefined") {
   module.exports = {
     shuffle, startSession, isFinished, currentCard,
     flip, mark, previous, canGoNext, next, progress,
-    summary, restart, reviewCards, studyReview,
+    summary, restart, reviewCards, studyReview, reshuffle,
   };
 }

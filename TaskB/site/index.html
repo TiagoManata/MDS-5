@@ -17,7 +17,11 @@
     <section id="study" class="screen" aria-label="Estudo">
       <!-- Progresso (FR-006) -->
       <div class="progress">
-        <p id="progress-text" class="progress-text">Cartão 1 de 8</p>
+        <div class="progress-row">
+          <p id="progress-text" class="progress-text">Cartão 1 de 8</p>
+          <!-- Baralhar (FR-007, FR-008): nova ordem e a sessão volta ao início -->
+          <button id="btn-shuffle" class="btn btn-ghost btn-small" type="button">Baralhar</button>
+        </div>
         <div id="progress-bar" class="progress-bar" role="progressbar"
              aria-labelledby="progress-text" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
           <div id="progress-fill" class="progress-fill"></div>

@@ -91,7 +91,7 @@ body {
 }
 
 .progress-text {
-  margin: 0 0 0.4rem;
+  margin: 0;
   font-weight: 600;
   color: var(--muted);
 }
@@ -242,6 +242,22 @@ body {
   background: transparent;
   color: var(--text);
   border-color: var(--border);
+}
+
+/* ---------- Baralhar (T021) ---------- */
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
 }
 
 /* ---------- Resumo (T016-T018) ---------- */
