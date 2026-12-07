@@ -43,8 +43,8 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 - [X] T003 Escrever o esqueleto de `site/index.html`: `lang="pt-PT"`, título, zona `aria-live`, ecrã de estudo e ecrã de resumo (vazios), e carregar `cards.js` antes de `app.js`
 - [X] T004 [P] Escrever os estilos base em `site/style.css`: fontes do sistema, cores com contraste AA, layout centrado que funciona de 360 a 1280 px sem scroll horizontal
 - [X] T005 Escrever em `tests/logic.test.js` os testes de `shuffle` (mesmos cartões, sem repetidos, lista original intacta) e de `startSession` (ordem original, `position` 0, sem marcas, frente visível); correr `node --test tests/` e confirmar que falham
-- [ ] T006 Em `site/app.js`, implementar `shuffle(list)` com Fisher-Yates sobre uma cópia (research.md, ponto 4)
-- [ ] T007 Em `site/app.js`, criar o objeto de sessão com `Sessão.order`, `Sessão.position`, `Sessão.marks` e `Sessão.flipped` (data-model.md), a função `startSession(cards, { shuffled })`, uma função `render()` que mostra o ecrã de estudo ou o de resumo conforme `position === order.length`, e o `module.exports` das funções puras (research.md, ponto 7); ao abrir, a sessão usa a ordem original. Correr `node --test tests/` até passar
+- [X] T006 Em `site/app.js`, implementar `shuffle(list)` com Fisher-Yates sobre uma cópia (research.md, ponto 4)
+- [X] T007 Em `site/app.js`, criar o objeto de sessão com `Sessão.order`, `Sessão.position`, `Sessão.marks` e `Sessão.flipped` (data-model.md), a função `startSession(cards, { shuffled })`, uma função `render()` que mostra o ecrã de estudo ou o de resumo conforme `position === order.length`, e o `module.exports` das funções puras (research.md, ponto 7); ao abrir, a sessão usa a ordem original. Correr `node --test tests/` até passar
 
 **Checkpoint**: a página abre com o primeiro cartão do baralho, ainda sem interação, e os testes passam
 
