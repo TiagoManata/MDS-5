@@ -1,0 +1,3 @@
+# Netlify: base directory = TaskB. Só a pasta site/ é publicada.
+[build]
+  publish = "site"

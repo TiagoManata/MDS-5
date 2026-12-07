@@ -29,8 +29,8 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 
 **Purpose**: criar a estrutura do plano
 
-- [ ] T001 Criar `site/index.html`, `site/style.css`, `site/cards.js`, `site/app.js` e `tests/logic.test.js` vazios e `netlify.toml` com `publish = "site"` (estrutura do plan.md)
-- [ ] T002 [P] Escrever os 8 cartões do data-model.md em `site/cards.js` como constante global `CARDS`, respeitando `Cartão.id`, `Cartão.front` e `Cartão.back` (data-model.md); exportar também para o Node, como em research.md, ponto 7
+- [X] T001 Criar `site/index.html`, `site/style.css`, `site/cards.js`, `site/app.js` e `tests/logic.test.js` vazios e `netlify.toml` com `publish = "site"` (estrutura do plan.md)
+- [X] T002 [P] Escrever os 8 cartões do data-model.md em `site/cards.js` como constante global `CARDS`, respeitando `Cartão.id`, `Cartão.front` e `Cartão.back` (data-model.md); exportar também para o Node, como em research.md, ponto 7
 
 ---
 
