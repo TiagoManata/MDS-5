@@ -75,10 +75,10 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 **Independent Test**: `node --test tests/` e cenários 6 a 9 do quickstart.md
 
 - [X] T015 [US2] Escrever em `tests/logic.test.js` os testes das contagens do resumo (soma igual ao total, SC-002) e das transições Recomeçar e Estudar só os Rever do data-model.md (incluindo não haver "só os Rever" sem cartões "Rever"); confirmar que falham
-- [ ] T016 [US2] Em `site/index.html` e `site/app.js`, ecrã de resumo com as contagens de "Sei" e "Rever" calculadas a partir de `Sessão.marks`; ao abrir, o foco vai para o título (FR-009, SC-002)
-- [ ] T017 [US2] Em `site/app.js`, botão "Recomeçar" que inicia uma sessão com o baralho todo baralhado e sem marcas, com o foco no cartão (FR-010)
-- [ ] T018 [US2] Em `site/index.html` e `site/app.js`, botão "Estudar só os Rever", visível só se houver marcas "Rever", que inicia uma sessão só com esses cartões, baralhados e sem marcas (FR-010)
-- [ ] T019 [US2] Correr `node --test tests/`, verificar os cenários 6 a 9 do quickstart.md no browser e registar os defeitos em `TELEMETRIA.md`
+- [X] T016 [US2] Em `site/index.html` e `site/app.js`, ecrã de resumo com as contagens de "Sei" e "Rever" calculadas a partir de `Sessão.marks`; ao abrir, o foco vai para o título (FR-009, SC-002)
+- [X] T017 [US2] Em `site/app.js`, botão "Recomeçar" que inicia uma sessão com o baralho todo baralhado e sem marcas, com o foco no cartão (FR-010)
+- [X] T018 [US2] Em `site/index.html` e `site/app.js`, botão "Estudar só os Rever", visível só se houver marcas "Rever", que inicia uma sessão só com esses cartões, baralhados e sem marcas (FR-010)
+- [X] T019 [US2] Correr `node --test tests/`, verificar os cenários 6 a 9 do quickstart.md no browser e registar os defeitos em `TELEMETRIA.md`
 
 **Checkpoint**: US1 e US2 funcionam
 

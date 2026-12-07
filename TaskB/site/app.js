@@ -86,6 +86,34 @@ function progress(session) {
   return { current: Math.min(session.position + 1, total), total };
 }
 
+// Resumo: contagens calculadas a partir das marcas (FR-009, SC-002).
+function summary(session) {
+  const values = session.order.map((card) => session.marks[card.id]);
+  return {
+    known: values.filter((v) => v === "known").length,
+    review: values.filter((v) => v === "review").length,
+    total: session.order.length,
+  };
+}
+
+// Recomeçar: baralho todo, baralhado e sem marcas (FR-010).
+function restart(cards) {
+  return startSession(cards, { shuffled: true });
+}
+
+// Cartões marcados "Rever" na sessão.
+function reviewCards(session) {
+  return session.order.filter((card) => session.marks[card.id] === "review");
+}
+
+// Estudar só os Rever: só esses cartões, baralhados e sem marcas (FR-010).
+// Sem cartões "Rever" não há nada a estudar e a sessão fica igual.
+function studyReview(session) {
+  const cards = reviewCards(session);
+  if (cards.length === 0) return session;
+  return startSession(cards, { shuffled: true });
+}
+
 /* ------------------------------------------------------------------ */
 /* 2. Página                                                           */
 /* ------------------------------------------------------------------ */
@@ -108,6 +136,12 @@ if (typeof document !== "undefined") {
     btnPrev: $("btn-prev"),
     btnNext: $("btn-next"),
     live: $("live"),
+    summaryTitle: $("summary-title"),
+    summaryTotal: $("summary-total"),
+    countKnown: $("count-known"),
+    countReview: $("count-review"),
+    btnRestart: $("btn-restart"),
+    btnStudyReview: $("btn-study-review"),
   };
 
   // Ao abrir, a sessão usa a ordem original (spec, Assumptions).
@@ -122,7 +156,10 @@ if (typeof document !== "undefined") {
     const finished = isFinished(session);
     el.study.hidden = finished;
     el.summary.hidden = !finished;
-    if (finished) return;
+    if (finished) {
+      renderSummary();
+      return;
+    }
 
     const card = currentCard(session);
 
@@ -160,6 +197,15 @@ if (typeof document !== "undefined") {
     el.btnNext.disabled = !canGoNext(session);
   }
 
+  function renderSummary() {
+    const { known, review, total } = summary(session);
+    el.summaryTotal.textContent = `Estudaste ${total} ${total === 1 ? "cartão" : "cartões"}.`;
+    el.countKnown.textContent = String(known);
+    el.countReview.textContent = String(review);
+    el.btnStudyReview.hidden = review === 0;
+    shownCardId = null; // a próxima sessão começa sempre pela frente, sem animação
+  }
+
   // Corre uma ação e redesenha. Se o controlo com foco ficar inativo ou
   // escondido, o foco passa para o cartão (contracts/ui.md).
   function act(update) {
@@ -174,7 +220,11 @@ if (typeof document !== "undefined") {
       announce(`Cartão ${current} de ${total}: ${after.front}`);
     }
 
-    if (isFinished(session)) return;
+    // Resumo aberto: o foco vai para o título (contracts/ui.md).
+    if (isFinished(session)) {
+      el.summaryTitle.focus();
+      return;
+    }
     if (focused && focused !== document.body &&
         (focused.disabled || focused.closest("[hidden]"))) {
       el.card.focus();
@@ -191,6 +241,18 @@ if (typeof document !== "undefined") {
   el.btnPrev.addEventListener("click", () => act(previous));
   el.btnNext.addEventListener("click", () => act(next));
 
+  // Nova sessão a partir do resumo: o foco vai para o cartão.
+  function startNew(update) {
+    session = update(session);
+    render();
+    const { total } = progress(session);
+    announce(`Nova sessão com ${total} cartões. Cartão 1: ${currentCard(session).front}`);
+    el.card.focus();
+  }
+
+  el.btnRestart.addEventListener("click", () => startNew(() => restart(CARDS)));
+  el.btnStudyReview.addEventListener("click", () => startNew(studyReview));
+
   render();
 }
 
@@ -199,5 +261,6 @@ if (typeof module !== "undefined") {
   module.exports = {
     shuffle, startSession, isFinished, currentCard,
     flip, mark, previous, canGoNext, next, progress,
+    summary, restart, reviewCards, studyReview,
   };
 }

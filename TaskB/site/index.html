@@ -54,6 +54,24 @@
 
     <!-- Ecrã de resumo: visível quando todos os cartões da sessão estão marcados -->
     <section id="summary" class="screen" aria-labelledby="summary-title" hidden>
+      <div class="summary-panel">
+        <h2 id="summary-title" tabindex="-1">Terminaste!</h2>
+        <p id="summary-total" class="summary-total"></p>
+        <dl class="summary-counts">
+          <div class="count count-known">
+            <dt>Sei</dt>
+            <dd id="count-known">0</dd>
+          </div>
+          <div class="count count-review">
+            <dt>Rever</dt>
+            <dd id="count-review">0</dd>
+          </div>
+        </dl>
+        <div class="summary-actions">
+          <button id="btn-restart" class="btn btn-primary" type="button">Recomeçar</button>
+          <button id="btn-study-review" class="btn btn-review" type="button">Estudar só os Rever</button>
+        </div>
+      </div>
     </section>
   </main>
 

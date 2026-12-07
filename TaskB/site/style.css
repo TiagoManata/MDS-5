@@ -244,6 +244,76 @@ body {
   border-color: var(--border);
 }
 
+/* ---------- Resumo (T016-T018) ---------- */
+
+.summary-panel {
+  padding: 2rem 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.summary-panel h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.summary-panel h2:focus {
+  outline: none;
+}
+
+.summary-total {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.summary-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.count {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid;
+}
+
+.count dt {
+  font-weight: 700;
+}
+
+.count dd {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.count-known {
+  background: var(--known-soft);
+  color: var(--known);
+  border-color: var(--known);
+}
+
+.count-review {
+  background: var(--review-soft);
+  color: var(--review);
+  border-color: var(--review);
+}
+
+.summary-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
 /* ---------- Movimento reduzido (FR-012) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
