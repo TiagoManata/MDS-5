@@ -57,12 +57,12 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 **Independent Test**: `node --test tests/` e cenários 1 a 5 do quickstart.md
 
 - [X] T008 [US1] Escrever em `tests/logic.test.js` os testes das transições Virar, Marcar, Anterior e Seguinte da tabela de transições do data-model.md (incluindo substituir uma marca e "Seguinte" bloqueado num cartão por marcar) e do progresso "k de N"; confirmar que falham
-- [ ] T009 [US1] Em `site/index.html` e `site/app.js`, mostrar o cartão atual como `<button>` com as duas faces; clicar, Enter ou Espaço invertem `Sessão.flipped` e a face visível é anunciada na zona `aria-live` (FR-002, FR-003)
-- [ ] T010 [P] [US1] Em `site/style.css`, sobrepor as faces com CSS grid, virar com rotação de 0,3 s e sem animação com `prefers-reduced-motion`; ao mudar de cartão, a frente aparece sem animação (research.md, ponto 5; FR-012)
-- [ ] T011 [US1] Em `site/index.html` e `site/app.js`, botões "Sei" e "Rever" que gravam ou substituem a marca em `Sessão.marks`, avançam `Sessão.position` e assinalam a marca já dada com `aria-pressed` (FR-004, FR-005)
-- [ ] T012 [US1] Em `site/index.html` e `site/app.js`, mostrar "Cartão k de N" e uma barra de progresso calculados a partir de `Sessão.position` e do tamanho de `Sessão.order` (FR-006)
-- [ ] T013 [US1] Em `site/index.html` e `site/app.js`, botões "Anterior" (inativo no primeiro cartão) e "Seguinte" (inativo se o cartão não tiver marca); se o botão focado ficar inativo, o foco passa para o cartão (FR-005, contracts/ui.md)
-- [ ] T014 [US1] Correr `node --test tests/`, verificar os cenários 1 a 5 do quickstart.md no browser e registar os defeitos em `TELEMETRIA.md`
+- [X] T009 [US1] Em `site/index.html` e `site/app.js`, mostrar o cartão atual como `<button>` com as duas faces; clicar, Enter ou Espaço invertem `Sessão.flipped` e a face visível é anunciada na zona `aria-live` (FR-002, FR-003)
+- [X] T010 [P] [US1] Em `site/style.css`, sobrepor as faces com CSS grid, virar com rotação de 0,3 s e sem animação com `prefers-reduced-motion`; ao mudar de cartão, a frente aparece sem animação (research.md, ponto 5; FR-012)
+- [X] T011 [US1] Em `site/index.html` e `site/app.js`, botões "Sei" e "Rever" que gravam ou substituem a marca em `Sessão.marks`, avançam `Sessão.position` e assinalam a marca já dada com `aria-pressed` (FR-004, FR-005)
+- [X] T012 [US1] Em `site/index.html` e `site/app.js`, mostrar "Cartão k de N" e uma barra de progresso calculados a partir de `Sessão.position` e do tamanho de `Sessão.order` (FR-006)
+- [X] T013 [US1] Em `site/index.html` e `site/app.js`, botões "Anterior" (inativo no primeiro cartão) e "Seguinte" (inativo se o cartão não tiver marca); se o botão focado ficar inativo, o foco passa para o cartão (FR-005, contracts/ui.md)
+- [X] T014 [US1] Correr `node --test tests/`, verificar os cenários 1 a 5 do quickstart.md no browser e registar os defeitos em `TELEMETRIA.md`
 
 **Checkpoint**: a US1 funciona sozinha (MVP)
 

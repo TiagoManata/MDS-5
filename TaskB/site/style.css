@@ -83,3 +83,172 @@ body {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* ---------- Progresso (T012) ---------- */
+
+.progress {
+  margin-bottom: 1rem;
+}
+
+.progress-text {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Cartão (T009, T010) ---------- */
+
+/* O botão não roda (para o contorno de foco ficar direito); roda o .card-inner */
+.card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  perspective: 1200px;
+  border-radius: var(--radius);
+}
+
+/* As duas faces ficam na mesma célula da grid: o cartão cresce com o texto mais longo */
+.card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 240px;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.face-back {
+  transform: rotateY(180deg);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.face-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.face-text {
+  font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Ao mudar de cartão, a frente aparece sem animação (research.md, ponto 5) */
+.card.no-anim .card-inner {
+  transition: none;
+}
+
+.hint {
+  margin: 0.6rem 0 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Botões (T011, T013) ---------- */
+
+.btn {
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.marks,
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.nav {
+  margin-top: 0.75rem;
+}
+
+.btn-known {
+  background: var(--known-soft);
+  color: var(--known);
+  border-color: var(--known);
+}
+
+.btn-review {
+  background: var(--review-soft);
+  color: var(--review);
+  border-color: var(--review);
+}
+
+/* Marca já dada a este cartão (aria-pressed) */
+.btn-known[aria-pressed="true"] {
+  background: var(--known);
+  color: #fff;
+}
+
+.btn-review[aria-pressed="true"] {
+  background: var(--review);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ---------- Movimento reduzido (FR-012) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner,
+  .progress-fill {
+    transition: none;
+  }
+}

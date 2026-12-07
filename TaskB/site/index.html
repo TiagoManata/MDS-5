@@ -15,7 +15,41 @@
   <main class="app">
     <!-- Ecrã de estudo: visível enquanto a sessão não terminou -->
     <section id="study" class="screen" aria-label="Estudo">
-      <p id="card-front"></p>
+      <!-- Progresso (FR-006) -->
+      <div class="progress">
+        <p id="progress-text" class="progress-text">Cartão 1 de 8</p>
+        <div id="progress-bar" class="progress-bar" role="progressbar"
+             aria-labelledby="progress-text" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Cartão (FR-002, FR-003): um botão nativo vira com clique, Enter ou Espaço -->
+      <button id="card" class="card" type="button" aria-describedby="card-hint">
+        <span id="card-inner" class="card-inner">
+          <span id="face-front" class="face face-front">
+            <span class="face-label">Pergunta</span>
+            <span id="card-front" class="face-text"></span>
+          </span>
+          <span id="face-back" class="face face-back" aria-hidden="true">
+            <span class="face-label">Resposta</span>
+            <span id="card-back" class="face-text"></span>
+          </span>
+        </span>
+      </button>
+      <p id="card-hint" class="hint">Clica no cartão para o virar.</p>
+
+      <!-- Marcar (FR-004, FR-005) -->
+      <div class="marks">
+        <button id="btn-review" class="btn btn-review" type="button" aria-pressed="false">Rever</button>
+        <button id="btn-known" class="btn btn-known" type="button" aria-pressed="false">Sei</button>
+      </div>
+
+      <!-- Navegar (FR-005) -->
+      <div class="nav">
+        <button id="btn-prev" class="btn btn-ghost" type="button">← Anterior</button>
+        <button id="btn-next" class="btn btn-ghost" type="button">Seguinte →</button>
+      </div>
     </section>
 
     <!-- Ecrã de resumo: visível quando todos os cartões da sessão estão marcados -->
