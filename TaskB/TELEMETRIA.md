@@ -12,10 +12,10 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Início | 2026-11-30 16:17 UTC |
 | Fim | _(por preencher)_ |
 | Tempo total | _(por preencher)_ |
-| Nº de prompts / interações com a IA | 10 (até agora; ver Errata) |
-| Nº de comandos Spec Kit executados | 5 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido, tasks, plan e tasks com testes; ver Errata) |
+| Nº de prompts / interações com a IA | 11 (até agora; ver Errata) |
+| Nº de comandos Spec Kit executados | 6 (specify, constitution v1.1.0, clarify, plan, plan revisto e revertido, tasks, plan e tasks com testes, implement; ver Errata) |
 | Episódios de rework (refazer/descartar) | 4 |
-| Defeitos encontrados | 0 (até agora) |
+| Defeitos encontrados | 1 (até agora) |
 | Esforço / frustração (1–5) | _(por preencher pela equipa)_ |
 
 ## Fases do Spec Kit
@@ -32,7 +32,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | Tasks | `/speckit-tasks` | 07/12 16:34 | `tasks.md` (20 tarefas) | `acfa524` |
 | Plan (reversão) | `git revert 95e8b3b` | 04/12 16:47 | volta ao plano de `cefe55c` | `7d157b4` |
 | Plan e tasks (testes) | `/speckit-plan`, `/speckit-tasks` | 07/12 16:42 | `plan.md`, `research.md`, `quickstart.md`, `tasks.md` (24 tarefas) | `ec6a7e3` |
-| Implement | `/speckit-implement` | | | |
+| Implement | `/speckit-implement` | 07/12 16:43–16:49 | `site/` (4 ficheiros), `tests/logic.test.js` (17 testes), `README.md`; 24/24 tarefas | `5cd9c70` a `c3cecf9` (9 commits) |
 
 ## Log de prompts
 
@@ -48,6 +48,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 | 8 | 04/12 16:47 | "sabes que mais... faz como tinhas planeado inicialmente" | Reverteu o commit `95e8b3b`: o plano, a pesquisa, o modelo de dados, o quickstart e a spec voltaram à versão de 03/12 (4 ficheiros, dados em JS, sem módulos nem testes de unidade). | Plano inicial reposto, à espera de aprovação antes das tasks. |
 | 9 | 07/12 16:28 | "aprovei o plan" | Correu `/speckit-tasks`: 20 tarefas em 6 fases (setup, base, US1, US2, US3, acabamentos), cada história com uma tarefa de verificação no browser. | Tarefas à espera de aprovação antes da implementação. |
 | 10 | 07/12 16:41 | "o plano está bem estruturado mas eu quero que corras testes, e no plano não está definidos testes. simples nada muito complexo" | Acrescentou ao plano, à pesquisa, ao quickstart e às tarefas testes de unidade com `node --test` (sem dependências), escritos antes do código de cada fase. As tarefas passaram de 20 para 24. A IA começou por desenhar também testes E2E com Playwright e descartou-os, sem commit, quando a mensagem passou a pedir testes simples. | Plano e tarefas com testes, à espera de aprovação antes da implementação. |
+| 11 | 07/12 16:43 | "avança para a implementação" | Correu `/speckit-implement`: as 24 tarefas por ordem, com os testes de cada fase escritos e a falhar antes do código (T005, T008, T015, T020). Verificou os cenários 1 a 13 do quickstart.md no browser (o movimento reduzido só pela regra CSS). Um commit por tarefa ou pequeno grupo. | App completa, 17/17 testes passam, à espera de revisão da equipa. |
 
 ## Rework
 
@@ -62,6 +63,7 @@ Horas em UTC (em Portugal, em novembro/dezembro, UTC = hora local).
 
 | # | Descrição | Como foi encontrado | Fase | Corrigido? |
 |---|---|---|---|---|
+| 1 | Os testes da US2 (T015) declaravam outra vez a função auxiliar `ids`, já declarada no início do ficheiro; o ficheiro de testes deixava de carregar (`SyntaxError`). | Ao correr `node --test tests/` | Implement (T015) | Sim, no mesmo minuto: os testes novos passaram a usar a `sortedIds` existente |
 
 ## Notas / observações para o relatório
 
