@@ -143,3 +143,19 @@ test("sem cartões Rever não há Estudar só os Rever", () => {
   assert.equal(logic.reviewCards(finished).length, 0);
   assert.equal(logic.studyReview(finished), finished);
 });
+
+/* ---------- US3: Baralhar (T020) ---------- */
+
+test("reshuffle 20 vezes: mesmos cartões, sem repetidos, volta ao 1 e limpa marcas (SC-003)", () => {
+  let session = logic.startSession(CARDS);
+  for (let i = 0; i < 20; i++) {
+    session = logic.mark(logic.mark(session, "known"), "review");
+    session = logic.flip(session);
+    session = logic.reshuffle(session);
+    assert.deepEqual(sortedIds(session.order), sortedIds(CARDS));
+    assert.equal(new Set(ids(session.order)).size, CARDS.length);
+    assert.equal(session.position, 0);
+    assert.deepEqual(session.marks, {});
+    assert.equal(session.flipped, false);
+  }
+});

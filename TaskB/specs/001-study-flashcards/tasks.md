@@ -90,7 +90,7 @@ verificada sozinha. Na implementação há um commit por tarefa ou grupo pequeno
 
 **Independent Test**: `node --test tests/` e cenário 10 do quickstart.md
 
-- [ ] T020 [US3] Escrever em `tests/logic.test.js` o teste da transição Baralhar do data-model.md, repetido 20 vezes (SC-003); confirmar que falha
+- [X] T020 [US3] Escrever em `tests/logic.test.js` o teste da transição Baralhar do data-model.md, repetido 20 vezes (SC-003); confirmar que falha
 - [ ] T021 [US3] Em `site/index.html` e `site/app.js`, botão "Baralhar" que baralha `Sessão.order`, põe `Sessão.position` a 0 e limpa `Sessão.marks` (FR-007, FR-008)
 - [ ] T022 [US3] Correr `node --test tests/`, verificar o cenário 10 do quickstart.md e registar os defeitos em `TELEMETRIA.md`
 
