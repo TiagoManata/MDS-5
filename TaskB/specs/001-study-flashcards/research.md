@@ -35,8 +35,21 @@ Decisões técnicas tomadas pela IA, para revisão da equipa. Não foram consult
   não animar a mudança evita mostrar por instantes o verso do cartão seguinte.
 - **Alternatives considered**: `<div>` com clique (exige recriar o teclado); trocar só o texto (menos atrativo).
 
-## 6. Verificação
+## 6. Verificação (revista a 2026-12-07, a pedido da equipa)
 
-- **Decision**: percorrer o quickstart num browser real, sem ficheiros de teste no repositório.
-- **Rationale**: os testes de unidade são opcionais na constitution, e a Task A também não os tem.
-- **Alternatives considered**: Playwright ou Jest, que acrescentam dependências e esforço.
+- **Decision**: um ficheiro de testes de unidade, `tests/logic.test.js`, corrido com `node --test`,
+  mais os cenários do quickstart verificados no browser.
+- **Rationale**: a equipa quer testes que a IA corra, mas simples. O Node já traz um *test runner*,
+  por isso não há nada a instalar, e os testes cobrem o mais arriscado: baralhar, marcas e contagens.
+- **Alternatives considered**: só o quickstart à mão (primeira versão do plano); Playwright para
+  testar a página (mais completo, mas exige `npm install` e é mais complexo do que a equipa pediu);
+  Jest (mais uma dependência, sem ganho sobre o Node).
+
+## 7. Testar `app.js` sem o partir em módulos
+
+- **Decision**: no fim de `app.js`, `if (typeof module !== "undefined") module.exports = { ... }` com as
+  funções puras; o código que mexe na página só corre se existir `document`.
+- **Rationale**: o browser ignora o `module.exports` e o Node ignora a página, por isso o mesmo
+  ficheiro serve os dois e o duplo clique continua a funcionar.
+- **Alternatives considered**: módulos ES (rejeitados pela equipa a 2026-12-04 por obrigarem a um
+  servidor local).

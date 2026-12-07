@@ -2,6 +2,12 @@
 
 **Abrir**: duplo clique em `TaskB/site/index.html`, ou o URL do Netlify. Não há nada a instalar.
 
+**Testes de unidade** (só precisam do Node):
+
+```bash
+cd TaskB && node --test tests/
+```
+
 | # | Passos | Resultado esperado | Spec |
 |---|---|---|---|
 | 1 | Abrir a app | Frente do cartão 1, "Cartão 1 de 8" | US1.1 |
