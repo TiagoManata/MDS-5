@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards de Estudo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Flashcards de Estudo</h1>
+    <p class="subtitle">Cultura geral</p>
+  </header>
+
+  <main class="app">
+    <!-- Ecrã de estudo: visível enquanto a sessão não terminou -->
+    <section id="study" class="screen" aria-label="Estudo">
+    </section>
+
+    <!-- Ecrã de resumo: visível quando todos os cartões da sessão estão marcados -->
+    <section id="summary" class="screen" aria-labelledby="summary-title" hidden>
+    </section>
+  </main>
+
+  <!-- Anúncios para leitores de ecrã (face visível do cartão, mudanças de cartão) -->
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <noscript>Esta aplicação precisa de JavaScript.</noscript>
+
+  <!-- cards.js antes de app.js: app.js usa a constante CARDS -->
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

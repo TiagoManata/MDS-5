@@ -1,0 +1,85 @@
+/* Flashcards de Estudo: estilos base (T004).
+   Cores escolhidas com contraste AA sobre fundo claro; só fontes do sistema. */
+
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #5a6070;
+  --accent: #0f6b62;        /* verde-azulado: progresso, foco, botões principais */
+  --accent-soft: #d8eeea;
+  --known: #1d6b34;         /* "Sei" */
+  --known-soft: #dcf0e2;
+  --review: #9a4a07;        /* "Rever" */
+  --review-soft: #fbe9d6;
+  --border: #d9d4c7;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(31, 36, 48, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.top {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+/* Coluna central: ocupa a largura toda em 360 px e no máximo 560 px em ecrãs largos */
+.app {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* Texto só para leitores de ecrã */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco sempre visível em todos os controlos */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
