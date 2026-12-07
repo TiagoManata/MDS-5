@@ -101,3 +101,45 @@ test("marcar o último cartão termina a sessão", () => {
   assert.equal(logic.isFinished(session), true);
   assert.equal(logic.currentCard(session), null);
 });
+
+/* ---------- US2: resumo, Recomeçar e Estudar só os Rever (T015) ---------- */
+
+// Marca os cartões pela ordem da sessão: os primeiros `known` como "Sei", o resto "Rever".
+function finishWith(session, known) {
+  for (let i = 0; i < session.order.length; i++) {
+    session = logic.mark(session, i < known ? "known" : "review");
+  }
+  return session;
+}
+
+test("summary conta Sei e Rever e a soma é o total (SC-002)", () => {
+  const session = finishWith(logic.startSession(CARDS), 5);
+  const s = logic.summary(session);
+  assert.deepEqual(s, { known: 5, review: 3, total: CARDS.length });
+  assert.equal(s.known + s.review, s.total);
+});
+
+test("restart dá o baralho todo, baralhado, sem marcas", () => {
+  const session = logic.restart(CARDS);
+  assert.deepEqual(sortedIds(session.order), sortedIds(CARDS));
+  assert.equal(session.position, 0);
+  assert.deepEqual(session.marks, {});
+  assert.equal(session.flipped, false);
+});
+
+test("studyReview fica só com os cartões Rever, sem marcas", () => {
+  const finished = finishWith(logic.startSession(CARDS), 5);
+  const reviewIds = sortedIds(finished.order.slice(5));
+  assert.deepEqual(sortedIds(logic.reviewCards(finished)), reviewIds);
+  const session = logic.studyReview(finished);
+  assert.deepEqual(sortedIds(session.order), reviewIds);
+  assert.equal(session.position, 0);
+  assert.deepEqual(session.marks, {});
+  assert.deepEqual(logic.progress(session), { current: 1, total: 3 });
+});
+
+test("sem cartões Rever não há Estudar só os Rever", () => {
+  const finished = finishWith(logic.startSession(CARDS), CARDS.length);
+  assert.equal(logic.reviewCards(finished).length, 0);
+  assert.equal(logic.studyReview(finished), finished);
+});
